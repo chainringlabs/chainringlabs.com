@@ -21,7 +21,7 @@ published with GitHub Pages at https://chainringlabs.com.
 - `site/index.html` — the page. Three tiers in priority order: featured
   (`.feature`: TurfOps, Showrunner, WearStream), services (`.service`: slacklistener,
   gmailclassifier), then the `.grid` of `.card`s. Project numbers ("No. 06")
-  follow page order; renumber when the order changes and keep the "16 projects"
+  follow page order; renumber when the order changes and keep the "17 projects"
   count in the hero in step.
 - `site/supply-chain.html` — "How it's built": the pipeline behind the ten
   container images. A six-step summary (`.flow`, `.facts`), one `.stage` per
