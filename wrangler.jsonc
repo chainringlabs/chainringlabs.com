@@ -13,5 +13,8 @@
     // redirected to /supply-chain. site/_redirects maps / to /index.html.
     "html_handling": "none",
     "not_found_handling": "404-page"
-  }
+  },
+  // Required by `wrangler preview`, which Cloudflare runs for every branch but `main`.
+  // Empty: a preview has the same assets and no bindings of its own.
+  "previews": {}
 }
