@@ -44,7 +44,14 @@ are 1456 × 822.
 ## Fonts
 
 Archivo and JetBrains Mono are self-hosted from `site/assets/fonts/`, both
-under the SIL Open Font License 1.1. The page makes no third-party requests.
+under the SIL Open Font License 1.1.
+
+## Third-party requests
+
+One: Cloudflare Web Analytics. Cloudflare adds its beacon script
+(`static.cloudflareinsights.com/beacon.min.js`) to each page as it serves it; the
+script is not in this repository. It reports page-load timings and sets no cookies.
+Everything else, fonts included, is served from this site.
 
 ## License
 
