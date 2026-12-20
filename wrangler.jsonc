@@ -1,0 +1,17 @@
+// Cloudflare Worker that serves site/ as static assets. There is no Worker script:
+// Cloudflare builds from this repository and deploys `main` to chainringlabs.com, and
+// gives every pull request a preview URL.
+{
+  "name": "chainringlabs-com",
+  "compatibility_date": "2026-12-20",
+  // No <name>.<account>.workers.dev copy of the live site; preview URLs only.
+  "workers_dev": false,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./site",
+    // Serve each file at its own path and nowhere else, so /supply-chain.html is not
+    // redirected to /supply-chain. site/_redirects maps / to /index.html.
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}
