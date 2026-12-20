@@ -47,7 +47,11 @@ served by a Cloudflare Worker at https://chainringlabs.com.
 
 ## Conventions
 
-- No third-party requests: no CDN scripts, fonts or analytics.
+- No third-party requests, with one exception: Cloudflare Web Analytics. Cloudflare
+  injects its beacon (`static.cloudflareinsights.com/beacon.min.js`) into each page at
+  the edge, so it is not in the HTML here, and the Content-Security-Policy in
+  `site/_headers` allows that script and its reporting endpoint and nothing else. No
+  CDN scripts or fonts, and no other analytics.
 - No inline script or style (`<script>` without `src`, `<style>`, `style=`, `on*=`):
   the Content-Security-Policy allows them only from files on this site. Loosen the
   policy in `site/_headers` in the same change as anything that needs it.
