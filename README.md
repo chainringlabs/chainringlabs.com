@@ -1,16 +1,28 @@
 # chainringlabs.com
 
 The Chain Ring Labs website: a single static page that showcases the
-organisation's open-source projects. Served by GitHub Pages at
+organisation's open-source projects. Served by a Cloudflare Worker at
 <https://chainringlabs.com>.
 
 ## Layout
 
 - `site/` is what gets published: `index.html`, `styles.css`, `script.js`,
   `404.html` and `assets/` (screenshots, fonts, the chainring mark).
-- `scripts/check.py` checks that every local file the HTML and CSS refer to exists.
-- `.github/workflows/pages.yml` runs the check on pull requests and deploys
-  `site/` on every push to `main`.
+- `site/_headers` sets the response headers (the Content-Security-Policy and the
+  other security headers, and how long fonts and screenshots are cached).
+  `site/_redirects` maps `/` to `/index.html`. Neither is served as a file.
+- `wrangler.jsonc` tells Cloudflare to serve `site/` as static assets.
+- `scripts/check.py` checks that every local file the HTML and CSS refer to exists
+  and that no page has inline script or style, which the Content-Security-Policy
+  would block.
+- `.github/workflows/ci.yml` runs the check on pull requests and on `main`.
+
+## Publishing
+
+Cloudflare is connected to this repository. It deploys `site/` on every push to
+`main` and gives each pull request its own preview URL, posted on the pull request.
+GitHub holds no Cloudflare credential. The domain and its DNS records are managed in
+a separate infrastructure repository.
 
 There is no build step and there are no dependencies.
 

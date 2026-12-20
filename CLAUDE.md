@@ -3,18 +3,21 @@
 ## Overview
 
 Static project-showcase website for the Chain Ring Labs GitHub organisation,
-published with GitHub Pages at https://chainringlabs.com.
+served by a Cloudflare Worker at https://chainringlabs.com.
 
 ## Tech Stack
 
 - Language: HTML, CSS, a few lines of JavaScript (no framework, no build step)
-- Hosting: GitHub Pages, deployed by GitHub Actions from `site/`
+- Hosting: Cloudflare Workers static assets. Cloudflare's Git integration deploys
+  `site/` from `main` and gives every pull request a preview URL; GitHub Actions
+  only runs the checks
 - Fonts: Archivo and JetBrains Mono, self-hosted variable woff2
 
 ## Commands
 
 - `python3 -m http.server 8473 --bind 127.0.0.1 --directory site` — preview locally
-- `python3 scripts/check.py` — check every local reference resolves (run before pushing)
+- `python3 scripts/check.py` — check every local reference resolves and no page has
+  inline script or style (run before pushing)
 
 ## Architecture
 
@@ -33,10 +36,25 @@ published with GitHub Pages at https://chainringlabs.com.
   `:root`. Two width breakpoints: 980px and 680px.
 - `site/script.js` — screenshot gallery and terminal panel buttons only.
 - `site/assets/` — screenshots, fonts, `chainring.svg`.
+- `site/_headers` — response headers: the Content-Security-Policy and other security
+  headers on every response, and cache lifetimes for fonts (a year, immutable) and
+  screenshots (a day). `site/_redirects` maps `/` to `/index.html`. Cloudflare reads
+  both and serves neither.
+- `wrangler.jsonc` — the Worker: serve `site/` as static assets, each file at its own
+  path only (`html_handling: "none"`, so `/supply-chain.html` keeps its URL), with
+  `404.html` for anything else. The domain, DNS and the route to the Worker live in
+  a separate, private infrastructure repository, not here.
 
 ## Conventions
 
 - No third-party requests: no CDN scripts, fonts or analytics.
+- No inline script or style (`<script>` without `src`, `<style>`, `style=`, `on*=`):
+  the Content-Security-Policy allows them only from files on this site. Loosen the
+  policy in `site/_headers` in the same change as anything that needs it.
+- Fonts are cached for a year as immutable, so a changed font needs a new file name.
+  A replaced screenshot can take a day to reach returning visitors.
+- A pull request's preview URL is public as soon as it is pushed, so the personal-data
+  rule below applies before merge, not only after.
 - Blurbs describe what a project's README says it does. Code panels quote real
   config or commands from that project, never invented output.
 - The supply-chain page claims only what the workflows in `chainringlabs/ci`,

@@ -25,6 +25,9 @@ CLAUDE.local.md
 # Browser automation output
 .playwright-mcp/
 
+# Wrangler local state
+.wrangler/
+
 # IDE
 .idea/
 .vscode/
